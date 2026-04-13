@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm --prefix frontend install",
-  "buildCommand": "npm --prefix frontend run build",
-  "outputDirectory": "frontend/dist",
+  "installCommand": "if [ -f frontend/package.json ]; then npm --prefix frontend install; elif [ -f ../frontend/package.json ]; then npm --prefix ../frontend install; else echo 'frontend/package.json not found' && exit 1; fi",
+  "buildCommand": "if [ -f frontend/package.json ]; then npm --prefix frontend run build -- --outDir \"$PWD/dist\"; elif [ -f ../frontend/package.json ]; then npm --prefix ../frontend run build -- --outDir \"$PWD/dist\"; else echo 'frontend/package.json not found' && exit 1; fi",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "rewrites": [
     {
